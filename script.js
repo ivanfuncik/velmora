@@ -893,6 +893,28 @@
   }
 
   /* ---------------------------------------------------------------------
+     7d. SKOK NA REZERVACIJU
+     Na telefonu/tabletu (jedna kolona) tekst sekcije Rezervacije stoji iznad
+     forme, pa klik na „Rezervacija“ (meni, završni CTA, hero panel) vodi
+     pravo do kartice sa poljima, a ne na vrh sekcije. Na desktopu ostaje vrh.
+     --------------------------------------------------------------------- */
+  const singleColumn = window.matchMedia('(max-width: 1024px)');
+  function scrollToBooking() {
+    const target = (singleColumn.matches && $('.booking__card')) || $('#rezervacija');
+    if (!target) return;
+    target.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+  }
+  function initBookingLinks() {
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href="#rezervacija"]');
+      if (!link || !singleColumn.matches || e.defaultPrevented) return;
+      e.preventDefault();
+      if (location.hash !== '#rezervacija') history.pushState(null, '', '#rezervacija');
+      scrollToBooking();
+    });
+  }
+
+  /* ---------------------------------------------------------------------
      8. FORMA ZA UPIT - validacija i priprema za backend
      --------------------------------------------------------------------- */
   function initBookingForm() {
@@ -1107,8 +1129,7 @@
       if (qd.value) departure.value = qd.value;
       if (qg.value) guests.value = qg.value;
 
-      const target = $('#rezervacija');
-      target.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      scrollToBooking();
       // fokus na prvo nepopunjeno obavezno polje, nakon skrolovanja
       const firstEmpty = $$('[required]', booking).find((el) => !el.value);
       setTimeout(() => (firstEmpty || booking.elements.fullName).focus({ preventScroll: true }),
@@ -1134,5 +1155,6 @@
     initSteppers();
     initBookingForm();
     initQuickForm();
+    initBookingLinks();
   });
 })();
