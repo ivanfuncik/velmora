@@ -1,0 +1,8 @@
+# VELMORA - robots.txt
+# IZMENI: zameni adresu ispod pravom adresom sajta.
+# Sajt je za sada TEST: indeksiranje sprečava <meta name="robots" content="noindex, nofollow">
+# u index.html. Pristup ovde namerno NIJE zabranjen, da bi roboti mogli da vide tu oznaku.
+User-agent: *
+Allow: /
+
+Sitemap: https://korisnicko-ime.github.io/vila-velmora/sitemap.xml
