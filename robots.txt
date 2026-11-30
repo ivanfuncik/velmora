@@ -1,8 +1,8 @@
 # VELMORA - robots.txt
-# IZMENI: zameni adresu ispod pravom adresom sajta.
+# Adresa sajta: GitHub Pages (zameni ako se sajt preseli na sopstveni domen).
 # Sajt je za sada TEST: indeksiranje sprečava <meta name="robots" content="noindex, nofollow">
 # u index.html. Pristup ovde namerno NIJE zabranjen, da bi roboti mogli da vide tu oznaku.
 User-agent: *
 Allow: /
 
-Sitemap: https://korisnicko-ime.github.io/vila-velmora/sitemap.xml
+Sitemap: https://ivanfuncik.github.io/velmora/sitemap.xml
